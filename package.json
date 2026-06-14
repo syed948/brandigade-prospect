@@ -1,0 +1,7 @@
+{
+  "name": "brandigade-prospect-finder",
+  "version": "1.0.0",
+  "dependencies": {
+    "@vercel/kv": "^1.0.1"
+  }
+}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brandigade — SDR-as-a-Service for B2B Tech Companies</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0f0f;--ink2:#2d2d2d;--ink3:#5a5a5a;--ink4:#9a9a9a;
+  --bg:#ffffff;--bg2:#f7f7f5;--bg3:#f0efe9;--border:#e4e3dc;
+  --blue:#1a4fd6;--blue2:#1640b8;--blue-light:#eef1fd;
+  --hot-text:#166534;--hot-bg:#dcfce7;
+  --warm-text:#92400e;--warm-bg:#fef3c7;
+  --cool-text:#1e40af;--cool-bg:#dbeafe;
+  --r:10px;--rs:6px;--rl:16px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px;background:rgba(255,255,255,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
+.nav-logo-dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:14px;color:var(--ink3);text-decoration:none;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--blue);color:#fff;padding:9px 20px;border-radius:var(--r);font-size:14px;font-weight:600;text-decoration:none}
+.nav-cta:hover{background:var(--blue2)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 2.5rem 5rem}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,4.5vw,56px);font-weight:400;line-height:1.12;color:var(--ink);margin-bottom:20px;letter-spacing:-0.02em}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.hero-sub{font-size:17px;color:var(--ink3);line-height:1.75;margin-bottom:2rem;max-width:460px}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:13px 26px;border-radius:var(--r);font-size:15px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:var(--blue2)}
+.btn-ghost{background:transparent;color:var(--ink2);padding:13px 26px;border-radius:var(--r);font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;font-family:inherit}
+.btn-ghost:hover{background:var(--bg2)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.stat-num{font-family:'DM Serif Display',serif;font-size:32px;color:var(--ink);line-height:1}
+.stat-label{font-size:12px;color:var(--ink4);margin-top:4px;font-weight:500}
+.hero-visual{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:2rem;display:flex;flex-direction:column;gap:12px}
+.mini-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;display:flex;align-items:flex-start;gap:12px}
+.mc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.mc-dot.hot{background:#16a34a}.mc-dot.warm{background:#d97706}.mc-dot.cool{background:#3b82f6}
+.mini-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.mini-meta{font-size:12px;color:var(--ink4)}
+.mini-signal{font-size:12px;color:var(--ink3);margin-top:6px;line-height:1.5}
+section{padding:5rem 2.5rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,42px);font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:16px;letter-spacing:-0.01em}
+.section-sub{font-size:16px;color:var(--ink3);max-width:560px;line-height:1.75;margin-bottom:3rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.step{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:1.75rem}
+.step-num{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.step h3{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.step p{font-size:14px;color:var(--ink3);line-height:1.65}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.service-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:2rem}
+.service-icon{font-size:28px;margin-bottom:14px}
+.service-card h3{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.service-card p{font-size:14px;color:var(--ink3);line-height:1.7}
+.cta-banner{background:var(--ink);border-radius:var(--rl);padding:3.5rem;text-align:center}
+.cta-banner h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3vw,38px);color:#fff;font-weight:400;margin-bottom:14px}
+.cta-banner p{font-size:16px;color:rgba(255,255,255,0.65);margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+.btn-white{background:#fff;color:var(--ink);padding:13px 28px;border-radius:var(--r);font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.btn-white:hover{background:#f0f0f0}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem;text-align:center;font-size:13px;color:var(--ink4)}
+
+/* ── POPUP ── */
+.pf-trigger{position:fixed;bottom:28px;right:28px;z-index:300;background:var(--blue);color:#fff;border:none;border-radius:50px;padding:13px 22px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(26,79,214,0.4);transition:background 0.15s,transform 0.15s}
+.pf-trigger:hover{background:var(--blue2);transform:translateY(-2px)}
+.pf-trigger svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-overlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem}
+.pf-overlay.open{display:flex}
+.pf-modal{background:var(--bg);border-radius:var(--rl);width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,0.18);position:relative;animation:slideUp 0.25s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.pf-header{padding:1.4rem 1.75rem 1.1rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--bg);z-index:10;border-radius:var(--rl) var(--rl) 0 0}
+.pf-header h2{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.pf-header p{font-size:13px;color:var(--ink3)}
+.pf-close{background:var(--bg2);border:1px solid var(--border);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.pf-close svg{width:14px;height:14px;stroke:var(--ink3);fill:none;stroke-width:2;stroke-linecap:round}
+.pf-body{padding:1.5rem 1.75rem}
+.pf-gate h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.pf-gate p{font-size:13px;color:var(--ink3);margin-bottom:1.25rem;line-height:1.65}
+.gate-form{display:flex;flex-direction:column;gap:10px}
+.gate-form input{width:100%;padding:10px 14px;font-size:14px;font-family:inherit;border:1px solid var(--border);border-radius:var(--r);outline:none;color:var(--ink);background:var(--bg2)}
+.gate-form input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,79,214,0.1);background:var(--bg)}
+.gate-submit{background:var(--blue);color:#fff;border:none;border-radius:var(--r);padding:11px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.gate-submit:hover{background:var(--blue2)}
+.gate-note{font-size:11px;color:var(--ink4);text-align:center;margin-top:4px}
+.pf-search{display:none}
+.field-label{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink4);margin-bottom:1rem;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.pf-field{margin-bottom:1rem}
+.pf-field label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:5px}
+.pf-field input,.pf-field textarea,.pf-field select{width:100%;font-size:14px;font-family:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);padding:9px 12px;outline:none}
+.pf-field input:focus,.pf-field textarea:focus,.pf-field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,79,214,0.1);background:var(--bg)}
+.pf-field textarea{resize:vertical;min-height:76px;line-height:1.6}
+.pf-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.pf-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-divider{height:1px;background:var(--border);margin:1.1rem 0}
+.hint{font-size:11px;color:var(--ink4);margin-top:3px}
+.search-btn{width:100%;padding:12px;background:var(--ink);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0.75rem}
+.search-btn:disabled{opacity:0.4;cursor:not-allowed}
+.search-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.pf-loading{text-align:center;padding:2.5rem 1rem;display:none}
+.pf-loading.show{display:block}
+.spin{width:34px;height:34px;border:2px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pf-loading h3{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.pf-loading p{font-size:12px;color:var(--ink3)}
+.pf-results{display:none}
+.pf-results.show{display:block}
+.pf-res-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px}
+.pf-res-title{font-size:15px;font-weight:600;color:var(--ink)}
+.pf-heat-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.pf-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.pf-pill.hot{background:var(--hot-bg);color:var(--hot-text)}
+.pf-pill.warm{background:var(--warm-bg);color:var(--warm-text)}
+.pf-pill.cool{background:var(--cool-bg);color:var(--cool-text)}
+.pf-export{font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg2);color:var(--ink2);display:flex;align-items:center;gap:5px}
+.pf-export svg{width:13px;height:13px;stroke:var(--ink3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.co-card{background:var(--bg);border:1px solid var(--border);border-left-width:3px;border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:9px}
+.co-card.hot{border-left-color:#16a34a}.co-card.warm{border-left-color:#d97706}.co-card.cool{border-left-color:#3b82f6}
+.co-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.co-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.co-chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11px;color:var(--ink3);background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:2px 7px;font-weight:500}
+.heat-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;flex-shrink:0;text-transform:uppercase;letter-spacing:0.04em}
+.badge-hot{background:var(--hot-bg);color:var(--hot-text)}
+.badge-warm{background:var(--warm-bg);color:var(--warm-text)}
+.badge-cool{background:var(--cool-bg);color:var(--cool-text)}
+.intent-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink4);margin-bottom:3px}
+.intent-text{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.pf-error{background:#fef2f2;border:1px solid #fecaca;border-radius:var(--rs);padding:1rem;margin-bottom:1rem;display:none}
+.pf-error.show{display:block}
+.pf-error strong{font-size:13px;color:#991b1b;display:block;margin-bottom:2px}
+.pf-error p{font-size:12px;color:#b91c1c;line-height:1.5}
+.new-search-btn{font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;padding:8px 16px;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg2);color:var(--ink2);margin-top:1rem;width:100%}
+.new-search-btn:hover{background:var(--bg3)}
+@media(max-width:700px){
+  .hero-inner{grid-template-columns:1fr}.hero-visual{display:none}
+  .steps,.services-grid{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+  .pf-g2{grid-template-columns:1fr}
+  .pf-modal{max-height:100vh;border-radius:var(--rl) var(--rl) 0 0;margin-top:auto}
+  .pf-overlay{align-items:flex-end;padding:0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><div class="nav-logo-dot"></div>Brandigade</a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:syed@brandigade.com" class="nav-cta">Book a call</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">SDR-as-a-Service</div>
+      <h1>Pipeline built for<br><em>B2B tech</em> companies<br>that want to scale</h1>
+      <p class="hero-sub">Brandigade embeds dedicated SDRs into your team — running cold outreach, LinkedIn prospecting, and appointment setting so you close deals, not cold calls.</p>
+      <div class="hero-actions">
+        <a href="mailto:syed@brandigade.com" class="btn-primary">Book a discovery call</a>
+        <button class="btn-ghost" onclick="openFinder()">Try free prospect finder</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">4+</div><div class="stat-label">Active clients</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Countries served</div></div>
+        <div><div class="stat-num">$399</div><div class="stat-label">Starting / month</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div style="font-size:12px;font-weight:600;color:var(--ink4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px">Live pipeline snapshot</div>
+      <div class="mini-card"><div class="mc-dot hot"></div><div><div class="mini-name">Creaform Engineering</div><div class="mini-meta">Canada · 200–500 employees · FEA/CFD</div><div class="mini-signal">Expanding US operations — new VP Engineering hired Q1, actively building FEA analyst team.</div></div></div>
+      <div class="mini-card"><div class="mc-dot warm"></div><div><div class="mini-name">PatientWing</div><div class="mini-meta">United States · 50–200 employees · HealthTech</div><div class="mini-signal">Series B closed. Growing clinical research site network, needs qualified outreach at scale.</div></div></div>
+      <div class="mini-card"><div class="mc-dot cool"></div><div><div class="mini-name">CleoHR</div><div class="mini-meta">North America · 50–200 employees · HR SaaS</div><div class="mini-signal">Targeting hospitality and healthcare verticals across two outbound tracks.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="section-eyebrow">The process</div>
+    <div class="section-title">From zero to booked meetings<br>in under 30 days</div>
+    <p class="section-sub">We embed, learn your product, and start outreach. You receive qualified calendar invites — nothing else lands in your lap.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">Step 01</div><h3>Discovery & ICP alignment</h3><p>We spend the first week understanding your product, ideal customer profile, and the channels that convert best for your market.</p></div>
+      <div class="step"><div class="step-num">Step 02</div><h3>SDR onboarding & launch</h3><p>Dedicated SDRs are assigned, trained on your messaging, and live on cold calls and sequences within two weeks of signing.</p></div>
+      <div class="step"><div class="step-num">Step 03</div><h3>Pipeline & reporting</h3><p>Weekly performance reports, CRM-synced activity logs, and a direct line to your SDR team. You see every touchpoint.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-eyebrow">What we do</div>
+    <div class="section-title">Full-stack outbound,<br>built around your close rate</div>
+    <p class="section-sub">Every service is delivered by dedicated SDRs who represent your brand — Brandigade stays invisible to your prospects.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">📞</div><h3>Cold calling</h3><p>High-volume, script-optimised cold calling to decision makers at companies that match your ICP. We track connect rate, pitch-to-meeting rate, and objection patterns weekly.</p></div>
+      <div class="service-card"><div class="service-icon">✉️</div><h3>Email outreach</h3><p>Multi-step sequences built on intent data. Plain-text, personalised, benefit-led. Deliverability maintained with full SPF/DKIM/DMARC setup.</p></div>
+      <div class="service-card"><div class="service-icon">💼</div><h3>LinkedIn prospecting</h3><p>Connection request campaigns, InMail sequences, and social warming tailored to your targets. We manage the account, you see the conversations.</p></div>
+      <div class="service-card"><div class="service-icon">📅</div><h3>Appointment setting</h3><p>Qualified meetings booked directly onto your founders' or AEs' calendars. We only count meetings that show up — no ghost credits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="cta-banner">
+      <h2>Ready to build pipeline<br>without building a team?</h2>
+      <p>Book a 30-minute discovery call. We'll map your ICP, identify the highest-converting channels, and tell you exactly what we'd do in the first 30 days.</p>
+      <a href="mailto:syed@brandigade.com" class="btn-white">Book a call — syed@brandigade.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Brandigade · Karachi, Pakistan · <a href="mailto:syed@brandigade.com" style="color:var(--ink3);text-decoration:none">syed@brandigade.com</a></footer>
+
+<!-- FLOATING BUTTON -->
+<button class="pf-trigger" onclick="openFinder()">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+  Free Prospect Finder
+</button>
+
+<!-- POPUP -->
+<div class="pf-overlay" id="pf_overlay" onclick="handleOverlayClick(event)">
+  <div class="pf-modal" id="pf_modal">
+    <div class="pf-header">
+      <div><h2>B2B Prospect Finder</h2><p>AI-powered · finds real companies with buying intent</p></div>
+      <button class="pf-close" onclick="closeFinder()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="pf-body">
+      <div class="pf-error" id="pf_error"><strong id="pf_err_title">Error</strong><p id="pf_err_msg"></p></div>
+
+      <!-- GATE -->
+      <div class="pf-gate" id="pf_gate">
+        <h3>Get your free prospect list</h3>
+        <p>Tell us who you are and we'll generate a list of companies that need what you sell — with AI-researched intent signals for each one.</p>
+        <div class="gate-form">
+          <input type="text" id="gate_name" placeholder="Your company name" autocomplete="organization"/>
+          <input type="email" id="gate_email" placeholder="Your work email" autocomplete="email"/>
+          <button class="gate-submit" onclick="submitGate()">Get my free prospects →</button>
+        </div>
+        <div class="gate-note">No spam. We may follow up once with how Brandigade can help.</div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="pf-search" id="pf_search">
+        <div class="field-label">Your product</div>
+        <div class="pf-field"><label>Product name</label><input type="text" id="pf_product_name" placeholder="e.g. My SaaS platform"/></div>
+        <div class="pf-field"><label>What does it do?</label><textarea id="pf_product_desc" placeholder="Describe your product and who it helps — be specific for better results."></textarea><div class="hint">More detail = sharper intent signals.</div></div>
+        <div class="pf-divider"></div>
+        <div class="field-label">Target criteria</div>
+        <div class="pf-g2">
+          <div class="pf-field"><label>Geography</label><select id="pf_geo"><option>United States</option><option>Canada</option><option>United Kingdom</option><option selected>North America (US + Canada)</option><option>EMEA</option><option>Australia</option><option>Germany</option><option>Pakistan</option><option>Gulf Region (UAE, KSA, Qatar)</option><option>Southeast Asia</option><option>Global</option></select></div>
+          <div class="pf-field"><label>Employee count</label><select id="pf_emp"><option>1–10 employees</option><option>10–50 employees</option><option selected>50–200 employees</option><option>200–500 employees</option><option>500–2000 employees</option><option>Any size</option></select></div>
+        </div>
+        <div class="pf-g2">
+          <div class="pf-field"><label>Number of companies</label><select id="pf_count"><option value="5">5 companies</option><option value="10" selected>10 companies</option><option value="15">15 companies</option></select></div>
+          <div class="pf-field"><label>Industry <span style="font-weight:400;color:var(--ink4)">(optional)</span></label><input type="text" id="pf_industry" placeholder="e.g. SaaS, fintech"/></div>
+        </div>
+        <button class="search-btn" id="pf_search_btn" onclick="runSearch()">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Find prospects
+        </button>
+      </div>
+
+      <!-- LOADING -->
+      <div class="pf-loading" id="pf_loading"><div class="spin"></div><h3>Researching prospects...</h3><p>AI is identifying companies with buying intent signals</p></div>
+
+      <!-- RESULTS -->
+      <div class="pf-results" id="pf_results">
+        <div class="pf-res-header">
+          <div><div class="pf-res-title" id="pf_res_count">Results</div><div class="pf-heat-pills" id="pf_heat_pills"></div></div>
+          <button class="pf-export" onclick="exportCSV()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV</button>
+        </div>
+        <div id="pf_cards"></div>
+        <button class="new-search-btn" onclick="newSearch()">← Search again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var lastResults=[];
+var userEmail='';
+var userCompany='';
+function openFinder(){document.getElementById('pf_overlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeFinder(){document.getElementById('pf_overlay').classList.remove('open');document.body.style.overflow=''}
+function handleOverlayClick(e){if(e.target===document.getElementById('pf_overlay'))closeFinder()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeFinder()});
+function showErr(t,m){document.getElementById('pf_err_title').textContent=t;document.getElementById('pf_err_msg').textContent=m;document.getElementById('pf_error').classList.add('show')}
+function hideErr(){document.getElementById('pf_error').classList.remove('show')}
+function submitGate(){
+  hideErr();
+  var name=document.getElementById('gate_name').value.trim();
+  var email=document.getElementById('gate_email').value.trim();
+  if(!name){showErr('Company name required','Please enter your company name.');return}
+  if(!email||!email.includes('@')){showErr('Valid email required','Please enter your work email address.');return}
+  userEmail=email;userCompany=name;
+  document.getElementById('pf_gate').style.display='none';
+  document.getElementById('pf_search').style.display='block';
+}
+async function runSearch(){
+  hideErr();
+  var name=document.getElementById('pf_product_name').value.trim();
+  var desc=document.getElementById('pf_product_desc').value.trim();
+  var geo=document.getElementById('pf_geo').value;
+  var emp=document.getElementById('pf_emp').value;
+  var count=document.getElementById('pf_count').value;
+  var ind=document.getElementById('pf_industry').value.trim();
+  var btn=document.getElementById('pf_search_btn');
+  if(!name){showErr('Product name required','Enter your product name.');return}
+  if(!desc){showErr('Description required','Describe what your product does.');return}
+  btn.disabled=true;
+  btn.innerHTML='<div style="width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0"></div> Researching...';
+  document.getElementById('pf_search').style.display='none';
+  document.getElementById('pf_loading').classList.add('show');
+  document.getElementById('pf_results').classList.remove('show');
+  try{
+    var resp=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product_name:name,product_desc:desc,geography:geo,employee_range:emp,industry:ind,count:count,email:userEmail,company_name:userCompany})});
+    var data=await resp.json();
+    if(!resp.ok)throw new Error(data.error||'Search failed. Please try again.');
+    lastResults=data.companies;
+    renderResults(data.companies);
+  }catch(err){
+    document.getElementById('pf_loading').classList.remove('show');
+    document.getElementById('pf_search').style.display='block';
+    showErr('Search failed',err.message);
+  }
+  btn.disabled=false;
+  btn.innerHTML='<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Find prospects';
+}
+function renderResults(companies){
+  document.getElementById('pf_loading').classList.remove('show');
+  document.getElementById('pf_results').classList.add('show');
+  var hot=companies.filter(function(c){return c.heat==='Hot'}).length;
+  var warm=companies.filter(function(c){return c.heat==='Warm'}).length;
+  var cool=companies.filter(function(c){return c.heat==='Cool'}).length;
+  document.getElementById('pf_res_count').textContent=companies.length+' prospects found';
+  var pills=document.getElementById('pf_heat_pills');
+  pills.innerHTML='';
+  if(hot)pills.innerHTML+='<span class="pf-pill hot">'+hot+' Hot</span>';
+  if(warm)pills.innerHTML+='<span class="pf-pill warm">'+warm+' Warm</span>';
+  if(cool)pills.innerHTML+='<span class="pf-pill cool">'+cool+' Cool</span>';
+  var container=document.getElementById('pf_cards');
+  container.innerHTML='';
+  companies.forEach(function(c){
+    var h=(c.heat||'cool').toLowerCase();
+    var bc=h==='hot'?'badge-hot':h==='warm'?'badge-warm':'badge-cool';
+    var div=document.createElement('div');
+    div.className='co-card '+h;
+    div.innerHTML='<div class="co-top"><div><div class="co-name">'+esc(c.name)+'</div><div class="co-chips"><span class="chip">📍 '+esc(c.location)+'</span><span class="chip">👥 '+esc(c.employees)+'</span><span class="chip">'+esc(c.industry)+'</span></div></div><span class="heat-badge '+bc+'">'+esc(c.heat)+'</span></div><div class="intent-label">Intent signal</div><div class="intent-text">'+esc(c.intent_signal)+'</div>';
+    container.appendChild(div);
+  });
+}
+function newSearch(){document.getElementById('pf_results').classList.remove('show');document.getElementById('pf_search').style.display='block';document.getElementById('pf_modal').scrollTo({top:0,behavior:'smooth'})}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function exportCSV(){
+  if(!lastResults.length)return;
+  var h=['Company','Location','Employees','Industry','Heat','Intent Signal'];
+  var rows=lastResults.map(function(c){return[c.name,c.location,c.employees,c.industry,c.heat,c.intent_signal].map(function(v){return'"'+String(v||'').replace(/"/g,'""')+'"'})});
+  var csv=[h.join(',')].concat(rows.map(function(r){return r.join(',')})).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='prospects.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+</script>
+</body>
+</html>

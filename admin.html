@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brandigade — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f0f0f;--ink2:#444;--ink3:#777;--ink4:#aaa;--bg:#f7f7f5;--bg2:#fff;--border:#e4e3dc;--blue:#1a4fd6;--r:8px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 2rem;height:52px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:14px;font-weight:600;color:var(--ink)}
+.logo span{color:var(--ink3);font-weight:400}
+.page{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+.login-card{max-width:380px;margin:5rem auto;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:2rem}
+.login-card h2{font-size:17px;font-weight:600;margin-bottom:6px}
+.login-card p{font-size:13px;color:var(--ink3);margin-bottom:1.5rem}
+.login-card input{width:100%;padding:10px 12px;font-size:14px;font-family:inherit;border:1px solid var(--border);border-radius:var(--r);outline:none;margin-bottom:10px}
+.login-card input:focus{border-color:var(--blue)}
+.login-btn{width:100%;padding:10px;background:var(--ink);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.login-btn:hover{background:#222}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.25rem}
+.stat-num{font-size:26px;font-weight:600;color:var(--ink);line-height:1}
+.stat-label{font-size:12px;color:var(--ink3);margin-top:5px}
+.tabs{display:flex;gap:4px;margin-bottom:1.25rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:4px;width:fit-content}
+.tab{padding:7px 18px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--ink3);font-family:inherit}
+.tab.active{background:var(--ink);color:#fff}
+.table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink3);background:var(--bg);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:top;max-width:240px;word-break:break-word}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+.refresh-btn{font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;padding:7px 16px;border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);color:var(--ink2);margin-bottom:1rem}
+.refresh-btn:hover{background:var(--bg)}
+.section-title{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.empty{text-align:center;padding:3rem;color:var(--ink3);font-size:14px}
+@media(max-width:600px){.stats-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Brandigade <span>/ Admin</span></div>
+  <div style="font-size:12px;color:var(--ink3)" id="nav_status"></div>
+</nav>
+
+<div class="page" id="login_view">
+  <div class="login-card">
+    <h2>Admin access</h2>
+    <p>Enter your admin secret to view leads and search activity.</p>
+    <input type="password" id="secret_input" placeholder="Admin secret" onkeydown="if(event.key==='Enter')login()"/>
+    <button class="login-btn" onclick="login()">Sign in</button>
+    <div id="login_err" style="font-size:12px;color:#b91c1c;margin-top:8px"></div>
+  </div>
+</div>
+
+<div class="page" id="dashboard_view" style="display:none">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" id="s_total">—</div><div class="stat-label">Total searches</div></div>
+    <div class="stat-card"><div class="stat-num" id="s_leads">—</div><div class="stat-label">Leads captured</div></div>
+    <div class="stat-card"><div class="stat-num" id="s_today">—</div><div class="stat-label">Searches today</div></div>
+    <div class="stat-card"><div class="stat-num" id="s_top_geo">—</div><div class="stat-label">Top geography</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('leads',this)">Leads</button>
+    <button class="tab" onclick="switchTab('searches',this)">All searches</button>
+  </div>
+  <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+
+  <div id="tab_leads">
+    <div class="section-title">Captured leads</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Email</th><th>Company</th><th>Product searched</th><th>Searches</th><th>First seen</th><th>Last seen</th></tr></thead>
+      <tbody id="leads_body"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+    </table></div>
+  </div>
+
+  <div id="tab_searches" style="display:none">
+    <div class="section-title">All searches</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Time</th><th>Email</th><th>Company</th><th>Product</th><th>Geography</th><th>Employees</th><th>Count</th></tr></thead>
+      <tbody id="searches_body"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
+    </table></div>
+  </div>
+</div>
+
+<script>
+var adminSecret='';
+async function login(){
+  var s=document.getElementById('secret_input').value.trim();
+  if(!s)return;
+  var r=await fetch('/api/admin/stats',{headers:{'x-admin-secret':s}});
+  if(!r.ok){document.getElementById('login_err').textContent='Incorrect secret. Try again.';return}
+  adminSecret=s;
+  document.getElementById('login_view').style.display='none';
+  document.getElementById('dashboard_view').style.display='block';
+  document.getElementById('nav_status').textContent='Logged in';
+  loadData();
+}
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('tab_leads').style.display=tab==='leads'?'block':'none';
+  document.getElementById('tab_searches').style.display=tab==='searches'?'block':'none';
+}
+async function loadData(){loadStats();loadLeads();loadSearches()}
+async function loadStats(){
+  var r=await fetch('/api/admin/stats',{headers:{'x-admin-secret':adminSecret}});
+  var d=await r.json();
+  document.getElementById('s_total').textContent=d.total_searches||0;
+  document.getElementById('s_leads').textContent=d.total_leads||0;
+  document.getElementById('s_today').textContent=d.today||0;
+  document.getElementById('s_top_geo').textContent=d.top_geos?.[0]?.geography||'—';
+}
+async function loadLeads(){
+  var r=await fetch('/api/admin/leads',{headers:{'x-admin-secret':adminSecret}});
+  var rows=await r.json();
+  var tb=document.getElementById('leads_body');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="6" class="empty">No leads yet.</td></tr>';return}
+  tb.innerHTML=rows.map(function(l){return'<tr><td>'+esc(l.email)+'</td><td>'+esc(l.company_name)+'</td><td>'+esc(l.product_name)+'</td><td>'+l.total_searches+'</td><td>'+fmt(l.first_search_at)+'</td><td>'+fmt(l.last_search_at)+'</td></tr>'}).join('');
+}
+async function loadSearches(){
+  var r=await fetch('/api/admin/searches',{headers:{'x-admin-secret':adminSecret}});
+  var rows=await r.json();
+  var tb=document.getElementById('searches_body');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="7" class="empty">No searches yet.</td></tr>';return}
+  tb.innerHTML=rows.map(function(s){return'<tr><td style="white-space:nowrap">'+fmt(s.timestamp)+'</td><td>'+esc(s.email||'—')+'</td><td>'+esc(s.company_name||'—')+'</td><td>'+esc(s.product_name)+'</td><td>'+esc(s.geography)+'</td><td>'+esc(s.employee_range)+'</td><td>'+s.count+'</td></tr>'}).join('');
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(dt){if(!dt)return'—';return new Date(dt).toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+</script>
+</body>
+</html>
